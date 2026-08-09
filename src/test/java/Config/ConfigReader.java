@@ -8,15 +8,11 @@ public class ConfigReader {
 	Properties prop = new Properties();
 	
 	
-	public void readConfig() {
-		InputStream input = getClass().getClassLoader().getResourceAsStream("config/config.properties");
+	public void readConfig() throws IOException {
+		InputStream inputfile = getClass().getClassLoader().getResourceAsStream("Config/Config");
 		
-		try {
-			prop.load(input);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+		
+		prop.load(inputfile);
 	}
 	
 	public String getBrowser() {
@@ -24,6 +20,12 @@ public class ConfigReader {
 	}
 	public String getURl() {
 		return prop.getProperty("url").trim();
+	}
+	public String getUserName() {
+		return prop.getProperty("username");
+	}
+	public String getPassword() {
+		return prop.getProperty("password");
 	}
 	
 

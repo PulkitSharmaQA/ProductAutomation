@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Sanity Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Sanity Tests(failed)">
+    <groups>
+      <run>
+        <include name="sanity"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="Test.CartTest">
+        <methods>
+          <include name="addAndRemoveItemInCart"/>
+        </methods>
+      </class> <!-- Test.CartTest -->
+      <class name="Test.ProductTest">
+        <methods>
+          <include name="price_low_to_high"/>
+        </methods>
+      </class> <!-- Test.ProductTest -->
+    </classes>
+  </test> <!-- Sanity Tests(failed) -->
+</suite> <!-- Failed suite [Sanity Suite] -->

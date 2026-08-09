@@ -8,7 +8,7 @@ public class prodScrollUtility {
 	WebDriver driver;
 	JavascriptExecutor js;
 
-	public prodScrollUtility(WebDriver driver, JavascriptExecutor js) {
+	public prodScrollUtility(WebDriver driver) {
 		this.driver = driver;
 		this.js = (JavascriptExecutor) driver;
 	}

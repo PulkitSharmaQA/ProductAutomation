@@ -1,0 +1,16 @@
+<suite name="Smoke Suite">
+	<test name="Smoke Tests">
+		<groups>
+			<run>
+				<include name="smoke" />
+			</run>
+		</groups>
+
+		<classes>
+			<class name="Test.loginTest" />
+			<class name="Test.ProductTest" />
+			<class name="Test.CartTest" />
+			<class name="Test.CheckoutTest" />
+		</classes>
+	</test>
+</suite>

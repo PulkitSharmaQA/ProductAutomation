@@ -13,7 +13,7 @@ public class WebDriverManager {
 	public static WebDriver getDriver() {
 		return tdriver.get();
 	}
-	public void removeDriver() {
+	public static void removeDriver() {
 		tdriver.remove();
 	}
 

@@ -8,7 +8,7 @@
 	<name>ProductionAutomationFramework</name>
 	<build>
 		<!-- To define the plugin version in your parent POM -->
-		<pluginManagement>
+		
 			<plugins>
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
@@ -26,7 +26,7 @@
 					</configuration>
 				</plugin>
 			</plugins>
-		</pluginManagement>
+		
 	</build>
 	<dependencies>
 		<dependency>

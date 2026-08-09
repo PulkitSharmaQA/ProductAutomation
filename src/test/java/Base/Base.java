@@ -1,6 +1,9 @@
 package Base;
 
+import java.io.IOException;
+
 import org.openqa.selenium.WebDriver;
+
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -8,24 +11,29 @@ import org.testng.annotations.BeforeMethod;
 import Config.ConfigReader;
 
 public class Base {
-	WebDriver driver;
+	protected WebDriver driver;
 	WebDriverManager manager;
 	ConfigReader reader;
+	
+	@BeforeMethod(alwaysRun = true)
+	public void setup() throws IOException {
+		System.out.println("========== BEFORE METHOD ==========");
 
-	@BeforeMethod
-	public void setup() {
+		reader = new ConfigReader();
+		reader.readConfig();				
 		String url = reader.getURl();
 		driver = new ChromeDriver();
-		manager.setDriver(driver);
-		manager.getDriver().get(url);
-		manager.getDriver().manage().window().maximize();
+		WebDriverManager.setDriver(driver);
+		WebDriverManager.getDriver().get(url);
+		WebDriverManager.getDriver().manage().window().maximize();
 		
 	}
 	
 	@AfterMethod
 	public void tearDown() {
-		manager.getDriver().quit();
-		manager.removeDriver();
+		WebDriverManager.getDriver().quit();
+		WebDriverManager.removeDriver();
+		
 	}
 
 }
